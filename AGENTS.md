@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Flight game
+- Keep simulation, aircraft specifications, combat and world collision rules in React/Three-free `src/game/sim` modules, so gameplay can be tested without a renderer.
+- The client-only index mounts the game; a single R3F frame in `Scene.tsx` advances input and simulation before drawing state, preventing double-stepping.
+- Aircraft body forward is local -Z, right +X and up +Y; keep keyboard and touch inputs on the same held-key path to preserve control signs.
+- Dev-only `window.__game.state` exposes the live Game and `window.__game.sim(seconds)` advances it in fixed steps for browser verification on software WebGL.

@@ -154,3 +154,129 @@
     color: var(--color-foreground);
   }
 }
+
+/* Flight deck: graphite instruments, acid-green status lights, daylight world. */
+:root {
+  --font-sans: 'Arial', 'Helvetica Neue', sans-serif;
+  --font-instrument: 'Courier New', monospace;
+  --background: oklch(0.16 0.012 190);
+  --foreground: oklch(0.96 0.008 110);
+  --primary: oklch(0.9 0.17 118);
+  --primary-foreground: oklch(0.17 0.025 140);
+  --secondary: oklch(0.25 0.015 180);
+  --secondary-foreground: oklch(0.95 0.005 110);
+  --accent: oklch(0.31 0.022 160);
+  --accent-foreground: oklch(0.97 0.005 110);
+  --muted: oklch(0.23 0.01 180);
+  --muted-foreground: oklch(0.72 0.016 160);
+  --border: oklch(0.75 0.018 160 / 0.22);
+  --ring: var(--primary);
+  --deck: oklch(0.16 0.015 180 / 0.94);
+  --glass: oklch(0.14 0.012 190 / 0.68);
+  --overlay: oklch(0.11 0.01 180 / 0.72);
+  --hud: oklch(0.96 0.05 120);
+  --warning: oklch(0.78 0.17 40);
+  --shadow-color: oklch(0.08 0 0 / 0.35);
+  --sky-instrument: oklch(0.65 0.06 230);
+  --land-instrument: oklch(0.42 0.06 140);
+}
+body { margin: 0; font-family: var(--font-sans); letter-spacing: 0; }
+.flight-app { position: relative; min-height: 100svh; height: 100svh; overflow: hidden; color: var(--foreground); }
+.flight-canvas { position: absolute; inset: 0; background: var(--sky-instrument); }
+.scene-vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, var(--glass) 0%, transparent 28%, transparent 48%, var(--overlay) 100%); }
+.game-header { position: absolute; inset: 0 0 auto; height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 42px; border-bottom: 1px solid var(--border); }
+.wordmark { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; }
+.wordmark > svg { color: var(--primary); transform: rotate(-30deg); }
+.wordmark small { display: block; font: 9px var(--font-instrument); margin-top: 5px; color: var(--muted-foreground); }
+.header-center { display: flex; align-items: center; gap: 9px; font: 10px var(--font-instrument); }
+.status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); margin-right: 6px; }
+.header-tools { display: flex; gap: 8px; }
+.flight-button { background: transparent; color: var(--foreground); border: 1px solid var(--border); box-shadow: none; }
+.flight-button:hover { background: var(--accent); }
+.hangar-title { position: absolute; left: 6%; top: 23%; pointer-events: none; }
+.eyebrow { color: var(--primary); font: 10px var(--font-instrument); display: flex; gap: 8px; align-items: center; }
+.eyebrow > span { display: inline-block; width: 20px; height: 1px; background: var(--primary); }
+.hangar-title h1 { font-size: 68px; font-weight: 500; line-height: 1.12; margin: 20px 0 14px; text-shadow: 0 3px 30px var(--shadow-color); }
+.hangar-title p { font-size: 15px; color: var(--foreground); opacity: 0.8; }
+.world-tag { position: absolute; right: 5%; top: 52%; display: flex; gap: 12px; font: 11px var(--font-instrument); text-align: right; }
+.world-tag small { display: block; font-size: 8px; opacity: 0.75; margin-top: 8px; }
+.flight-planner { position: absolute; bottom: 68px; left: 4%; right: 4%; background: var(--deck); backdrop-filter: blur(16px); border-top: 1px solid var(--border); }
+.planner-head { display: flex; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--border); font: 11px var(--font-instrument); }
+.planner-head small { font-size: 9px; color: var(--muted-foreground); }
+.planner-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(210px, 0.85fr); }
+.planner-grid > div { padding: 22px 24px; }
+.mode-selection, .launch-area { border-left: 1px solid var(--border); }
+.section-label { font: 9px var(--font-instrument); color: var(--muted-foreground); margin-bottom: 16px; }
+.plane-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.aircraft-button { height: 67px; padding: 10px 12px; justify-content: flex-start; border: 1px solid var(--border); border-radius: 3px; background: transparent; color: var(--foreground); text-align: left; white-space: normal; gap: 10px; }
+.aircraft-button > small { font: 9px var(--font-instrument); opacity: 0.5; }
+.aircraft-button > span { flex: 1; min-width: 0; }
+.aircraft-button strong { display: block; font-size: 12px; font-weight: 500; }
+.aircraft-button span small { display: block; font: 8px var(--font-instrument); color: var(--muted-foreground); margin-top: 6px; }
+.aircraft-button > svg { opacity: 0.5; }
+.aircraft-button.selected { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, transparent); }
+.aircraft-button.selected > svg { color: var(--primary); opacity: 1; }
+.aircraft-button:hover, .mission-button:hover { border-color: var(--muted-foreground); }
+.selected-spec { font-size: 11px; color: var(--muted-foreground); line-height: 1.6; margin: 14px 0 0; min-height: 34px; }
+.mission-button { height: 66px; width: 100%; justify-content: flex-start; border: 1px solid var(--border); border-radius: 3px; background: transparent; color: var(--foreground); padding: 12px; margin-bottom: 9px; text-align: left; }
+.mission-button span { flex: 1; }
+.mission-button strong { display: block; font-size: 13px; font-weight: 500; }
+.mission-button small { display: block; font-size: 10px; color: var(--muted-foreground); margin-top: 4px; }
+.mission-button.selected { border-color: var(--primary); }
+.radio-selected { display: block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--muted-foreground); }
+.selected .radio-selected { background: var(--primary); border: 2px solid var(--deck); outline: 1px solid var(--primary); }
+.launch-area { display: flex; flex-direction: column; justify-content: center; gap: 15px; }
+.launch-area > small { font: 8px var(--font-instrument); color: var(--muted-foreground); }
+.launch-button { background: var(--primary); color: var(--primary-foreground); border: none; height: 54px; border-radius: 3px; padding: 0 22px; justify-content: space-between; font-size: 14px; }
+.launch-button:hover { background: color-mix(in oklch, var(--primary) 85%, var(--foreground)); }
+.launch-area .flight-button { border: none; font-size: 11px; color: var(--muted-foreground); }
+.warning-text { color: var(--warning); }
+.hangar-footer { position: absolute; inset: auto 4% 24px; display: flex; justify-content: space-between; color: var(--muted-foreground); font: 9px var(--font-instrument); }
+.flight-readouts { position: absolute; left: 4%; top: 125px; display: flex; gap: 32px; text-shadow: 0 2px 6px var(--shadow-color); }
+.flight-readouts small, .flight-heading small { display: block; font: 9px var(--font-instrument); margin-bottom: 5px; }
+.flight-readouts strong { display: block; font: 36px var(--font-instrument); }
+.flight-readouts strong span { font-size: 12px; margin-left: 6px; }
+.flight-heading { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); text-align: center; font-family: var(--font-instrument); text-shadow: 0 2px 6px var(--shadow-color); }
+.flight-heading strong { display: block; font-size: 24px; }
+.flight-heading > span { display: block; font-size: 13px; margin-top: 7px; }
+.flight-reticle { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); color: var(--hud); font: 40px var(--font-instrument); text-shadow: 0 0 5px var(--shadow-color); }
+.flight-status { position: absolute; right: 4%; top: 125px; text-align: right; font: 12px var(--font-instrument); text-shadow: 0 2px 6px var(--shadow-color); }
+.flight-status small, .flight-status span { display: block; font-size: 9px; margin-top: 10px; }
+.cockpit-bar { position: absolute; bottom: 22px; left: 4%; right: 4%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 18px; background: var(--deck); border-top: 1px solid var(--border); }
+.throttle { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.throttle small, .throttle strong { font: 10px var(--font-instrument); }
+.throttle input { accent-color: var(--primary); width: 130px; cursor: pointer; }
+.systems { display: flex; gap: 7px; }
+.system-button { border: 1px solid var(--border); background: transparent; color: var(--foreground); border-radius: 3px; height: 38px; padding: 0 10px; font: 10px var(--font-instrument); }
+.system-button b { color: var(--muted-foreground); font-size: 9px; }
+.system-button[aria-pressed="true"] { border-color: var(--primary); }
+.system-button[aria-pressed="true"] b { color: var(--primary); }
+.flight-message, .stall-warning { position: absolute; top: 27%; left: 50%; transform: translateX(-50%); padding: 10px 20px; background: var(--glass); font: 12px var(--font-instrument); }
+.stall-warning { top: 34%; color: var(--warning); }
+.mobile-flight-controls { display: none; }
+.modal-backdrop { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--overlay); backdrop-filter: blur(7px); z-index: 20; padding: 18px; }
+.game-modal { width: 420px; max-width: 100%; max-height: 92svh; overflow: auto; background: var(--deck); padding: 32px; border: 1px solid var(--border); border-radius: 5px; position: relative; display: flex; flex-direction: column; gap: 13px; }
+.game-modal h2 { font-size: 28px; font-weight: 500; margin: 10px 0; }
+.game-modal p { font-size: 12px; line-height: 1.7; color: var(--muted-foreground); }
+.help-overlay { z-index: 30; }
+.modal-close { position: absolute; right: 15px; top: 15px; }
+.controls-modal { width: 480px; }
+.controls-list > div { display: grid; grid-template-columns: 135px 1fr; border-bottom: 1px solid var(--border); padding: 8px 0; gap: 12px; font-size: 11px; }
+.controls-list dt { font-family: var(--font-instrument); color: var(--primary); }
+.controls-list dd { color: var(--muted-foreground); }
+@media (min-width: 1500px) { .planner-grid { grid-template-columns: 2fr 1fr 0.8fr; } .flight-planner { bottom: 80px; } }
+@media (max-width: 1000px) { .game-header { padding: 0 24px; } .header-center { display: none; } .planner-grid { grid-template-columns: 1.4fr 1fr; } .launch-area { grid-column: 1 / -1; border-left: none; border-top: 1px solid var(--border); flex-direction: row; align-items: center; padding: 14px 24px !important; } .launch-area > small { margin-right: auto; } .launch-button { min-width: 180px; } .hangar-title h1 { font-size: 52px; } .world-tag { display: none; } .cockpit-bar { flex-wrap: wrap; } }
+@media (max-width: 600px) {
+  .game-header { height: 76px; padding: 0 18px; gap: 8px; } .wordmark { font-size: 12px; gap: 8px; } .wordmark small { font-size: 7px; } .header-tools { gap: 5px; } .header-tools > button { width: 30px; height: 32px; }
+  .hangar-title { left: 22px; top: 16%; } .hangar-title h1 { font-size: 40px; margin: 14px 0 10px; } .hangar-title p { font-size: 12px; } .eyebrow { font-size: 8px; }
+  .flight-planner { left: 16px; right: 16px; bottom: 52px; } .planner-head { padding: 13px 15px; font-size: 9px; } .planner-grid { display: block; } .planner-grid > div { padding: 14px 15px; } .section-label { font-size: 8px; margin-bottom: 10px; } .plane-options { gap: 6px; } .aircraft-button { height: 54px; padding: 8px; gap: 6px; } .aircraft-button strong { font-size: 11px; } .aircraft-button span small { font-size: 7px; } .aircraft-button > svg { width: 13px; } .selected-spec { font-size: 10px; margin-top: 9px; min-height: 28px; }
+  .mode-selection { border-left: none; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mode-selection .section-label { grid-column: 1/-1; margin-bottom: 2px; } .mission-button { height: 55px; margin: 0; padding: 9px; gap: 7px; } .mission-button strong { font-size: 12px; } .mission-button small { font-size: 9px; } .mission-button > svg { width: 13px; } .radio-selected { width: 8px; height: 8px; }
+  .launch-area { padding: 12px 15px !important; flex-wrap: wrap; gap: 9px; } .launch-area > small { flex-basis: 100%; font-size: 7px; } .launch-area .launch-button { flex: 1; min-width: 140px; height: 44px; font-size: 12px; } .launch-area .flight-button { font-size: 9px; padding: 4px; } .launch-area .flight-button > svg { width: 12px; } .hangar-footer { bottom: 23px; left: 20px; right: 20px; font-size: 7px; } .hangar-footer > span:last-child { display: none; }
+  .flight-readouts { top: 100px; left: 20px; gap: 20px; } .flight-readouts strong { font-size: 27px; } .flight-readouts small { font-size: 7px; } .flight-heading { left: auto; right: 20px; transform: none; top: 99px; } .flight-heading strong { font-size: 21px; } .flight-heading > span { font-size: 10px; }
+  .flight-status { top: 180px; right: 20px; font-size: 10px; } .flight-status small, .flight-status span { font-size: 7px; }
+  .cockpit-bar { bottom: 20px; left: 12px; right: 12px; padding: 10px; gap: 10px; } .throttle { width: 100%; } .throttle input { flex: 1; } .systems { width: 100%; display: grid; grid-template-columns: 1.1fr 1fr 1.2fr 1fr; gap: 4px; } .system-button { font-size: 8px; gap: 5px; height: 36px; padding: 0 5px; } .system-button b { font-size: 7px; }
+  .mobile-flight-controls { position: absolute; bottom: 136px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; } .touch-stick > div { display: flex; justify-content: center; gap: 4px; margin-top: 4px; } .touch-key { width: 48px; height: 48px; padding: 0; border-radius: 4px; background: var(--glass); pointer-events: auto; touch-action: none; user-select: none; } .touch-actions { display: grid; grid-template-columns: 48px 48px; gap: 4px; } .touch-stick > div:last-child .touch-key { height: 40px; }
+  .flight-message, .stall-warning { font-size: 9px; text-align: center; max-width: 90%; width: max-content; } .game-modal { padding: 26px 22px; } .game-modal h2 { font-size: 25px; } .controls-list > div { grid-template-columns: 116px 1fr; font-size: 10px; }
+}
+@media (max-height: 740px) and (max-width: 600px) { .hangar-title { top: 13%; } .hangar-title h1 { font-size: 33px; margin: 10px 0 5px; } .hangar-title p { display: none; } .flight-planner { bottom: 36px; } .planner-grid > div { padding-top: 9px; padding-bottom: 9px; } .selected-spec { display: none; } .hangar-footer { bottom: 12px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
